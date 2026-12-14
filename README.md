@@ -1,7 +1,5 @@
 # Xác thực JWT và quản lý phiên đăng nhập
 
-Bài tập môn Lập trình Web triển khai luồng đăng ký, đăng nhập, xem hồ sơ và danh sách người dùng bằng Spring Boot 3 và Spring Security 6. Nimbus JOSE + JWT thay thế JJWT trong ví dụ bài giảng để ký và xác minh access token HS256. MySQL lưu tài khoản và trạng thái phiên để hỗ trợ làm mới và thu hồi token.
-
 ## Cơ chế xác thực
 
 - Đăng nhập thành công tạo một phiên trong bảng `token_sessions`. Access token là JWT có thời hạn tối đa 15 phút. Refresh token được gửi qua cookie `refresh_token` với `HttpOnly`, `SameSite=Strict` và đường dẫn `/auth`. MySQL lưu bản băm của refresh token.
